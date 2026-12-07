@@ -1,0 +1,7 @@
+{
+  "name": "opencli-plugin-igfollow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only helper commands for the Discovery Engine follow add-on"
+}

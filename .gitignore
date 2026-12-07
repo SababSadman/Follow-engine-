@@ -1,0 +1,10 @@
+.venv/
+data/
+output/
+input/*
+!input/README.txt
+config/*.local.yaml
+follow/opencli_plugin/node_modules/
+__pycache__/
+.pytest_cache/
+~$*

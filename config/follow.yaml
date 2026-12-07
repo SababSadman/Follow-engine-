@@ -1,0 +1,57 @@
+# Follow Engine - team settings (the owner's values). Every limit below can be changed per computer on the
+# Settings page of the window; those changes are saved in config/follow.local.yaml and override this file.
+# YOUR OWN details (Instagram handle, OpenCLI path) also go in config/follow.local.yaml, not here.
+# Slower is safer: Instagram publishes no limits.
+
+account:
+  # Set this in config/follow.local.yaml: the Instagram handle Chrome must be signed in to (without @).
+  expected_username: ""
+
+opencli:
+  # auto = the OpenCLI installed by setup-opencli.bat (npm install -g @jackwener/opencli).
+  command: auto
+  # Chrome profile alias (from `opencli profile rename`). Empty = the one connected Chrome profile.
+  profile: ""
+  timeout_seconds: 120
+
+sheet:
+  folder: input        # every .xlsx / .xlsm / .csv in this folder is read
+  sheets: []           # only these sheet (tab) names; empty = "Instagram Follow List" if there is one, else every tab
+  column: ""           # header of the Instagram column; empty = found automatically
+  # When the sheet has the Discovery Engine's Instagram status column (Found / Candidate / Needs review ...), only
+  # rows with one of these statuses are followed. Sheets without that column are not affected.
+  only_status: [Found]
+
+targets:
+  # Only rows whose Tier contains one of these words, e.g. [VIP, High]. Empty = every row.
+  tiers: []
+
+likes_per_account: [2, 3]          # random number of recent posts liked after a follow (0 = follow only)
+
+caps:
+  actions_per_day: 30              # follows + likes, counted per local calendar day
+  follows_per_day: 10
+  actions_per_hour: 8              # rolling 60 minutes; the run waits when it is reached
+
+gaps:                              # random waits, [min, max]
+  between_accounts_minutes: [4, 12]
+  profile_view_seconds: [5, 20]    # look at the profile before following
+  follow_to_like_seconds: [20, 90]
+  between_likes_seconds: [15, 60]
+  after_skip_seconds: [20, 60]     # after a profile you already follow is skipped (nothing was sent)
+
+active:                            # local time of this computer
+  hours: "09:00-18:00"
+  days: [Mon, Tue, Wed, Thu, Fri, Sat]
+
+safety:
+  cooldown_hours_on_warning: 48    # after a block / challenge / login warning, nothing runs for this long
+  max_consecutive_errors: 3        # unexplained errors in a row before the run stops
+
+sync:
+  following_refresh_hours: 20      # re-read "who I already follow" at the start of a run when older than this
+  following_limit: 2000            # how many of your followed accounts to read
+
+ui:
+  # false = the limits on the Settings page are shown but cannot be changed (the Instagram handle still can).
+  allow_limit_changes: true

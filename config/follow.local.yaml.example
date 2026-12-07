@@ -1,0 +1,11 @@
+# Your own settings for this computer. setup.bat copies this file to config/follow.local.yaml.
+# Open follow.local.yaml with Notepad and fill in your handle. Values here override config/follow.yaml.
+
+account:
+  # The Instagram account you follow FROM, without @. Chrome must be signed in to it, or nothing runs.
+  expected_username: ""
+
+# Only if needed:
+# opencli:
+#   profile: work                  # if Chrome has several profiles connected to OpenCLI (opencli profile list)
+#   command: ["node", "C:/path/to/opencli/dist/src/main.js"]   # if OpenCLI is not found automatically

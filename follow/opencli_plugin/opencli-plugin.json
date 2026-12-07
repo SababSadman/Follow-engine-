@@ -1,0 +1,6 @@
+{
+  "name": "igfollow",
+  "version": "1.0.0",
+  "opencli": ">=2.0.0",
+  "description": "Discovery Engine follow add-on: read-only check of whether you already follow an Instagram account"
+}
